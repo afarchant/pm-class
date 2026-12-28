@@ -8,9 +8,11 @@ window.sendAnswers = async function (homework, name, answers) {
   let id;
   try { id = localStorage.getItem(key); } catch {}
   if (!id) {
-    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+    id = 'a' + Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('').slice(1);
     try { localStorage.setItem(key, id); } catch {}
   }
+  // A leading apostrophe keeps Sheets from turning answers such as "10-15" into dates. It isn't shown in the cell.
+  answers = answers.map(([title, value]) => [title, /^\s*\d/.test(value) ? "'" + value.trim() : value]);
   // A plain-text body avoids a CORS preflight, which Apps Script does not answer.
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
   try {
