@@ -2,15 +2,16 @@
 :root{color-scheme:light dark;--page:light-dark(#ffffff,#0f1d23);--ink:light-dark(#142b36,#eef3f1);--teal:light-dark(#0b6d67,#5cc7ba);--action:#0b6d67;--navy:#142b36;--sand:light-dark(#eee9de,#1a2d35);--cream:light-dark(#f7f3ea,#15262d);--muted:light-dark(#555f66,#a9bac0);--line:light-dark(#7f8d92,#6d8088);--coral:#ea6a57;--sun:#f4c64e;--sky:#a9dbe6;--mint:#5cc7ba;--error:light-dark(#b23320,#ff9c8b);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:40px;--radius-field:8px;--radius-card:12px;}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 "Noto Sans","Noto Sans Armenian",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 "Noto Sans","Noto Sans Armenian",sans-serif;overflow-x:clip;overflow-wrap:break-word}
+html{scroll-padding:84px 0 92px}   /* keeps a focused field clear of the sticky bars */
 .in{max-width:760px;margin:auto;padding:0 18px}
 p{margin:0 0 10px}
 h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:0 0 6px;font-weight:700}
-h2{font-size:22px;line-height:1.3;margin:0 0 8px;outline:0}
+h2{font-size:22px;line-height:1.3;margin:0 0 8px}
 h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .en{color:var(--teal)}            /* the English half of a heading */
 .eg{color:var(--muted);font-size:15px}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}[tabindex="-1"]:focus-visible{outline:0}
 
 /* Page header with the course path */
 .head{background:var(--navy);color:#fff;padding:28px 0 18px}.head p{margin:0;color:#cfdcdb}.head p span{display:inline-block}
@@ -26,6 +27,8 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .step{padding-top:24px;padding-bottom:40px;min-height:46vh}
 .foot{position:sticky;bottom:0;z-index:3;background:var(--page);border-top:1px solid var(--line)}
 .foot .in{display:flex;gap:10px;padding-top:10px;padding-bottom:10px}.foot .btn{flex:1}.foot .btn.back{flex:0 0 64px;padding:0;font-size:20px}
+@media(max-height:420px){.foot{position:static}}   /* sideways phone or strong zoom: leave room to read */
+@media(max-width:350px){.bar .in{gap:3px;padding-left:12px;padding-right:12px}.bar a{padding:0 2px;font-size:14px}.bar a:not(:first-child):not(:last-child){min-width:26px}}
 
 /* Scenario and cards */
 .story{background:var(--sand);padding:26px 0 24px}
@@ -61,7 +64,7 @@ textarea{min-height:96px;resize:vertical}
 
 /* Power/Interest Grid */
 .names{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.names .pick[data-in]::after{content:" ✓"}
-.grid{display:grid;grid-template-columns:62px repeat(2,minmax(0,1fr));gap:8px;font-size:14px;line-height:1.3;text-align:center}.grid>span{align-self:center}.grid>span b{display:block}.grid .axis{grid-column:2/-1}
+.grid{display:grid;grid-template-columns:62px repeat(2,minmax(0,1fr));gap:8px;font-size:14px;line-height:1.3;text-align:center}.grid>span{align-self:center;overflow-wrap:normal}.grid>span b{display:block}.grid .axis{grid-column:2/-1}
 .grid button{font:inherit;cursor:pointer;background:var(--sand);color:var(--ink);border:1.5px dashed var(--line);border-radius:var(--radius-field);min-height:116px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 .grid i{font-style:normal;background:var(--action);color:#fff;border-radius:6px;padding:5px 9px;max-width:100%;overflow-wrap:anywhere}
-@media(max-width:560px){.grid{grid-template-columns:50px repeat(2,minmax(0,1fr));gap:6px}.grid button{padding:4px}.grid i{font-size:13px;padding:5px 6px;letter-spacing:-.2px}}
+@media(max-width:560px){.grid>span{font-size:13px}.grid{grid-template-columns:50px repeat(2,minmax(0,1fr));gap:6px}.grid button{padding:4px}.grid i{font-size:13px;padding:5px 6px;letter-spacing:-.2px}}

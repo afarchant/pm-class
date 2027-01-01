@@ -9,7 +9,7 @@ h2 span,h3 span,dt span,summary span{color:var(--teal)}
 .head{padding-bottom:0}.head .scene{display:block;width:100%;height:auto;margin-top:14px}
 .who{padding-top:22px;padding-bottom:22px}.who label{margin-top:0;font-size:20px}.who input{border-width:2px;border-color:var(--teal);font-size:18px}.who .msg{min-height:0}.who .eg{margin:6px 0 0}
 .bar small{display:none;font-weight:400}@media(min-width:760px){.bar small{display:block;font-size:13px}.bar a{align-content:center;text-align:center;line-height:1.3;min-height:50px}}
-@media(max-width:400px){.bar .in{gap:4px}.bar a{padding:0 5px}}
+@media(min-width:351px) and (max-width:400px){.bar .in{gap:4px}.bar a{padding:0 5px}}
 details{margin:0}summary{cursor:pointer;font-size:18px;font-weight:700;padding:4px 0;min-height:44px}.story:has(details:not([open]):not([hidden])){padding:8px 0}
 .recap{padding:26px 0 30px}
 .swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-top:12px}.swipe .card{flex:0 0 min(270px,80%);scroll-snap-align:start}.swipe svg{display:block;height:54px;width:auto;margin-bottom:10px}
@@ -18,8 +18,8 @@ details{margin:0}summary{cursor:pointer;font-size:18px;font-weight:700;padding:4
 @media(max-width:560px){.groups{grid-template-columns:minmax(0,1fr);font-size:15px;text-align:start}.groups li{display:flex;gap:4px 10px;flex-wrap:wrap;padding:8px 12px}.groups br{display:none}.groups span{margin-left:auto}}
 .tri{position:relative;max-width:420px;height:270px;margin:16px auto}.tri svg{position:absolute;inset:0;width:100%;height:100%}.tri .pick{position:absolute;font-size:15px;padding:6px 10px}.tri .pick span{display:block}#tS{top:0;left:50%;transform:translateX(-50%)}#tT{bottom:0;left:0}#tC{bottom:0;right:0}
 .names .pick{overflow-wrap:anywhere;max-width:100%}.raci+h3,.raci+.msg+h3{margin-top:18px}
-.send{background:var(--sand);padding:28px 0 48px}.read{padding-top:34px;padding-bottom:48px}.read ul{list-style:none;margin:0;padding:0}.read li{border-top:1px solid var(--line);padding:12px 0}.read a{display:block;font-weight:700;font-size:18px;color:var(--teal);padding:6px 0;text-underline-offset:3px}
-.rev{margin:14px 0 22px}.facts.rev>div{grid-template-columns:minmax(0,1fr) auto}.rev dd{grid-column:1}.rev a{grid-column:2;grid-row:1/3;align-self:center;padding:10px 0 10px 12px;color:var(--teal);font-weight:700}.rev .no{display:block;border:0;padding:0;color:var(--error)}
+.send{background:var(--sand);padding:28px 0 48px}.read{padding-top:34px;padding-bottom:48px}.read ul{list-style:none;margin:0;padding:0}.read li{border-top:1px solid var(--line);padding:12px 0}.read a{display:block;font-weight:700;font-size:18px;color:var(--teal);padding:9px 0;text-underline-offset:3px}
+.rev{margin:14px 0 22px}.facts.rev>div{grid-template-columns:minmax(0,1fr) auto}.rev dd{grid-column:1}.rev .ch{grid-column:2;grid-row:1/3;align-self:center}.rev a{display:block;padding:10px 0 10px 12px;color:var(--teal);font-weight:700}.rev .no{display:block;border:0;padding:0;color:var(--error)}
 #copy{margin-top:10px}#out{margin-top:14px;min-height:200px;font-size:15px}#alt{margin-top:18px}
 .got{display:flex;gap:16px;align-items:center;margin-top:16px}.got svg{flex:0 0 60px;height:60px}.got b{font-size:20px;line-height:1.3;display:block}.got p{margin:4px 0 0}
 </style><script src="../config.js"></script><script src="../send.js"></script></head><body>
@@ -93,7 +93,7 @@ const done=[()=>!!val('name'),()=>!!(val('q1')&&val('q1n')&&val('q1d')),()=>!!(v
   ()=>!!(val('q4k')&&val('q4')),()=>W.every(([k,n])=>!n()||val(k+'p')),()=>T.every((t,a)=>{const v=row(a);return v.filter(x=>x==='A').length===1&&v.includes('R')})];
 function review(){
   const R=[['start','Անուն · Name',val('name')],['step-1','1. SMART Objective',smart().replaceAll(' | ','\n')],['step-2','2. Stakeholders',[val('s1'),val('s2')].filter(Boolean).join(', ')],['step-3','3. Risk',risk()],['step-4','4. Iron Triangle',[val('q4k'),val('q4')].filter(Boolean).join(': ')],['step-5','5. Power/Interest Grid',grid().join('\n')],['step-6','6. RACI Chart',raci().join('\n')]];
-  $('rev').replaceChildren(...R.map(([h,l,t],i)=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd'),e=document.createElement('a');a.textContent=l;b.textContent=t;if(!done[i]()){const m=document.createElement('div');m.className='no';m.textContent='Կը պակսի';b.append(m)}e.href='#'+h;e.textContent='Փոխել';e.setAttribute('aria-label','Փոխել՝ '+l);d.append(a,b,e);return d}));
+  $('rev').replaceChildren(...R.map(([h,l,t],i)=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd'),e=document.createElement('a');a.textContent=l;b.textContent=t;if(!done[i]()){const m=document.createElement('div');m.className='no';m.textContent='Կը պակսի';b.append(m)}e.href='#'+h;e.textContent='Փոխել';e.setAttribute('aria-label','Փոխել՝ '+l);const c=document.createElement('dd');c.className='ch';c.append(e);d.append(a,b,c);return d}));
   [...$('steps').children].forEach((a,i)=>a.classList.toggle('ok',i<7&&done[i]()));
   $('wa').href='https://wa.me/?text='+encodeURIComponent(text());
 }
